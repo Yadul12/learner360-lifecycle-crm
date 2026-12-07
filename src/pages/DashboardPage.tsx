@@ -72,8 +72,13 @@ export function DashboardPage() {
     const openTickets = scopedTickets.filter(isTicketOpen);
     const overdueTickets = openTickets.filter((t) => isTicketOverdue(t, idx.now));
 
+    const scopedUniCount = new Set(scopedLearners.map((l) => l.universityId)).size;
+    const scopedCohortCount = new Set(scopedLearners.map((l) => l.cohortId).filter(Boolean)).size;
+
     return {
       total,
+      scopedUniCount,
+      scopedCohortCount,
       enrolled,
       activeEngaged,
       inactive,
@@ -247,7 +252,7 @@ export function DashboardPage() {
         <KpiCard
           label="Total registered"
           value={num(kpis.total)}
-          sub={`${db.universities.length} universities · ${db.cohorts.length} cohorts`}
+          sub={`${kpis.scopedUniCount} ${kpis.scopedUniCount === 1 ? "university" : "universities"} · ${kpis.scopedCohortCount} ${kpis.scopedCohortCount === 1 ? "cohort" : "cohorts"}`}
           icon={<Users className="h-4 w-4" />}
           tone="blue"
           href="/learners"

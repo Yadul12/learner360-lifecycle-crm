@@ -109,7 +109,7 @@ export function LoginPage() {
           </div>
 
           <Button type="button" variant="outline" className="w-full" onClick={handleDemo}>
-            <ShieldCheck className="h-4 w-4 text-blue-600" /> Enter Demo Workspace (Ananya Rao · Program Manager)
+            <ShieldCheck className="h-4 w-4 text-blue-600" /> Enter Demo Workspace (Ananya Rao)
           </Button>
 
           <div className="mt-4 rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 space-y-1">
